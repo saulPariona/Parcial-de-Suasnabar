@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Login from './components/Login'
+import Estudiantes from './components/Estudiantes'
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
@@ -30,7 +31,9 @@ export default function App() {
           <button className="btn" onClick={cerrarSesion}>Cerrar sesión</button>
         </div>
       </header>
-      <main className="contenido"></main>
+      <main className="contenido">
+        <Estudiantes />
+      </main>
     </>
   )
 }
