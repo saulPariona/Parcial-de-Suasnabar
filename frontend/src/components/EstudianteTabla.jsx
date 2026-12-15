@@ -1,4 +1,4 @@
-export default function EstudianteTabla({ estudiantes }) {
+export default function EstudianteTabla({ estudiantes, onEditar, onEliminar }) {
   if (estudiantes.length === 0) {
     return <p className="panel vacio">Aún no hay estudiantes registrados.</p>
   }
@@ -14,6 +14,7 @@ export default function EstudianteTabla({ estudiantes }) {
             <th>Apellidos</th>
             <th>Correo electrónico</th>
             <th>Carrera profesional</th>
+            <th aria-label="Acciones"></th>
           </tr>
         </thead>
         <tbody>
@@ -25,6 +26,10 @@ export default function EstudianteTabla({ estudiantes }) {
               <td data-label="Apellidos">{e.apellidos}</td>
               <td data-label="Correo">{e.correoElectronico}</td>
               <td data-label="Carrera">{e.carreraProfesional}</td>
+              <td className="celda-acciones">
+                <button className="btn btn-chico" onClick={() => onEditar(e)}>Editar</button>
+                <button className="btn btn-chico btn-peligro" onClick={() => onEliminar(e)}>Eliminar</button>
+              </td>
             </tr>
           ))}
         </tbody>

@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 const VACIO = { codigo: '', dni: '', nombres: '', apellidos: '', correoElectronico: '', carreraProfesional: '' }
 
-export default function EstudianteForm({ onGuardar }) {
-  const [datos, setDatos] = useState(VACIO)
+export default function EstudianteForm({ estudiante, onGuardar, onCancelar }) {
+  const [datos, setDatos] = useState(estudiante ?? VACIO)
   const [error, setError] = useState(null)
   const [guardando, setGuardando] = useState(false)
 
@@ -27,7 +27,7 @@ export default function EstudianteForm({ onGuardar }) {
 
   return (
     <form className="panel form-estudiante" onSubmit={enviar}>
-      <h2>Nuevo estudiante</h2>
+      <h2>{estudiante ? 'Editar estudiante' : 'Nuevo estudiante'}</h2>
       <div className="campos">
         <label>
           Código
@@ -60,8 +60,11 @@ export default function EstudianteForm({ onGuardar }) {
 
       <div className="acciones">
         <button type="submit" className="btn btn-primario" disabled={guardando}>
-          {guardando ? 'Guardando…' : 'Registrar'}
+          {guardando ? 'Guardando…' : estudiante ? 'Guardar cambios' : 'Registrar'}
         </button>
+        {estudiante && (
+          <button type="button" className="btn" onClick={onCancelar}>Cancelar</button>
+        )}
       </div>
     </form>
   )
